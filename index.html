@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday 🎂🎉</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to bottom, #ffdde1, #ee9ca7);
+      overflow: hidden;
+      height: 100vh;
+      position: relative;
+    }
+    .intro {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: rgba(0,0,0,0.5);
+      color: white;
+      animation: fadeOut 5s ease 6s forwards;
+      z-index: 10;
+      text-align: center;
+    }
+    .intro h1 {
+      font-size: 3em;
+      animation: popIn 1s ease forwards;
+    }
+    .intro p {
+      font-size: 1.2em;
+      margin-top: 10px;
+    }
+    .intro img {
+      width: 120px;
+      margin-top: 20px;
+      animation: bounce 2s infinite;
+    }
+    @keyframes popIn { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+    @keyframes fadeOut { to { opacity: 0; visibility: hidden; } }
+
+    .slideshow {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0,0,0,0.1);
+    }
+    .slideshow img, .slideshow video {
+      max-width: 90%;
+      max-height: 80%;
+      border-radius: 15px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+      display: none;
+    }
+    .slideshow .active { display: block; animation: fadeIn 1s; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .balloon {
+      position: absolute;
+      bottom: -100px;
+      width: 50px;
+      animation: floatUp 10s linear infinite;
+    }
+    @keyframes floatUp { from { transform: translateY(0); } to { transform: translateY(-120vh); } }
+
+    .confetti {
+      position: absolute;
+      width: 10px; height: 10px;
+      background: gold;
+      top: -20px;
+      animation: fall 5s linear infinite;
+      border-radius: 50%;
+    }
+    @keyframes fall { to { transform: translateY(120vh) rotate(360deg); } }
+
+    .sparkle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle 2s infinite;
+    }
+    @keyframes twinkle { 0%,100%{opacity:0}50%{opacity:1} }
+
+    .music-control {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: rgba(255,255,255,0.3);
+      border: none;
+      padding: 10px;
+      border-radius: 50%;
+      cursor: pointer;
+      z-index: 100;
+    }
+  </style>
+</head>
+<body>
+  <!-- Intro -->
+  <div class="intro">
+    <h1>🎂 Happy Birthday, Chioma! 🎉</h1>
+    <p>Wishing you love, joy & laughter 💖</p>
+    <img src="https://cdn-icons-png.flaticon.com/512/744/744502.png" alt="Cake">
+  </div>
+
+  <!-- Slideshow (15 images + 2 muted videos) -->
+  <div class="slideshow" id="slideshow">
+    <img src="assets/photos/photo1.jpg" alt="Memory 1" class="active">
+    <img src="assets/photos/photo2.jpg" alt="Memory 2">
+    <img src="assets/photos/photo3.jpg" alt="Memory 3">
+    <img src="assets/photos/photo4.jpg" alt="Memory 4">
+    <img src="assets/photos/photo5.jpg" alt="Memory 5">
+    <img src="assets/photos/photo6.jpg" alt="Memory 6">
+    <img src="assets/photos/photo7.jpg" alt="Memory 7">
+    <img src="assets/photos/photo8.jpg" alt="Memory 8">
+    <img src="assets/photos/photo9.jpg" alt="Memory 9">
+    <img src="assets/photos/photo10.jpg" alt="Memory 10">
+    <img src="assets/photos/photo11.jpg" alt="Memory 11">
+    <img src="assets/photos/photo12.jpg" alt="Memory 12">
+    <img src="assets/photos/photo13.jpg" alt="Memory 13">
+    <img src="assets/photos/photo14.jpg" alt="Memory 14">
+    <img src="assets/photos/photo15.jpg" alt="Memory 15">
+    <video src="assets/videos/video1.mp4" muted></video>
+    <video src="assets/videos/video2.mp4" muted></video>
+  </div>
+
+  <!-- Balloons -->
+  <img src="https://cdn-icons-png.flaticon.com/512/616/616655.png" class="balloon" style="left:10%; animation-duration:12s;">
+  <img src="https://cdn-icons-png.flaticon.com/512/616/616655.png" class="balloon" style="left:40%; animation-duration:9s;">
+  <img src="https://cdn-icons-png.flaticon.com/512/616/616655.png" class="balloon" style="left:70%; animation-duration:11s;">
+
+  <!-- Music control -->
+  <button class="music-control" id="musicControl">🔊</button>
+
+  <!-- Confetti & Sparkles -->
+  <script>
+    for(let i=0;i<30;i++){
+      const confetti=document.createElement('div');
+      confetti.className='confetti';
+      confetti.style.left=Math.random()*100+'vw';
+      confetti.style.background = ['#ff4757','#1e90ff','#2ed573','#ffa502','#ff6b81'][Math.floor(Math.random()*5)];
+      confetti.style.animationDuration = 3+Math.random()*3+'s';
+      document.body.appendChild(confetti);
+    }
+
+    for(let i=0;i<40;i++){
+      const sparkle = document.createElement('div');
+      sparkle.className='sparkle';
+      sparkle.style.left = Math.random()*100+'vw';
+      sparkle.style.top = Math.random()*100+'vh';
+      sparkle.style.animationDuration = (1+Math.random()*2)+'s';
+      document.body.appendChild(sparkle);
+    }
+
+    const slides = document.querySelectorAll('.slideshow img, .slideshow video');
+    let index=0;
+    function showSlide(){
+      slides.forEach(s=>{ s.classList.remove('active'); if(s.tagName==='VIDEO'){ s.pause(); s.currentTime=0; }});
+      const current = slides[index];
+      current.classList.add('active');
+      if(current.tagName==='VIDEO'){
+        current.play();
+        current.onended = ()=>{ index=(index+1)%slides.length; showSlide(); };
+      } else {
+        setTimeout(()=>{ index=(index+1)%slides.length; showSlide(); },3000);
+      }
+    }
+    setTimeout(showSlide,7000);
+
+    // Background audio
+    const music = new Audio('assets/music/happybirthday.mp3');
+    music.loop = true;
+    music.volume = 1.0;
+    setTimeout(()=>{ music.play(); },7000);
+
+    const musicControl = document.getElementById('musicControl');
+    musicControl.addEventListener('click', ()=>{
+      if(music.paused){ music.play(); musicControl.textContent='🔊'; }
+      else { music.pause(); musicControl.textContent='🔈'; }
+    });
+  </script>
+</body>
+</html>
